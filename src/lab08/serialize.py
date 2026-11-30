@@ -3,8 +3,7 @@ from pathlib import Path
 
 from src.lab04.io_txt_csv import read_text
 from src.lab05.json_csv import check_extension
-from src.lab08.models import student_from_dict, student_to_dict
-
+from src.lab08.models import student_from_dict, student_to_dict, format_student
 
 def students_to_json(students: list[dict], path: str | Path) -> None:
     """Сохраняет список записей студентов в JSON-файл с предварительной валидацией."""
@@ -54,23 +53,19 @@ def students_from_json(path: str | Path) -> list[dict]:
     return students
 
 
-if __name__ == "__main__":    
+if __name__ == "__main__":
     input_file = "data/lab08/students_input.json"
     output_file = "data/lab08/students_output.json"
-    bad_file = "data/lab08/students_bad.json"
 
-    # 1. Чтение корректного файла и запись в новый
-    print(f"1. Чтение из {input_file} и сохранение в {output_file}:")
     try:
         students_list = students_from_json(input_file)
-        print(f"Успешно загружено записей: {len(students_list)}") 
-        students_to_json(students_list, output_file)
-    except Exception as e:
-        print(f"Ошибка: {e}")
 
-    # 2. Проверка строгой валидации на битом файле
-    print(f"2. Попытка загрузить файл с ошибками ({bad_file}):")
-    try:
-        students_from_json(bad_file)
-    except ValueError as e:
+        for student in students_list:
+            print(format_student(student))
+
+        students_to_json(students_list, output_file)
+
+        print(f"Записано: {len(students_list)} записей в {Path(output_file).name}")
+
+    except Exception as e:
         print(f"Ошибка: {e}")

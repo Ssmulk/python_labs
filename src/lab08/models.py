@@ -79,16 +79,25 @@ def student_age(rec: dict, today: date | None = None) -> int:
 
 
 def format_student(rec: dict) -> str:
-    """Форматирует запись студента в читаемую строку с инициалами и возрастом."""
+    """Форматирует запись студента в читаемую строку."""
     validate_student(rec)
-    
+
     fio_parts = rec["fio"].split()
     surname = fio_parts[0].capitalize()
     initials = "".join(f"{part[0].upper()}." for part in fio_parts[1:])
-    
+
     age = student_age(rec)
 
-    return f"{surname} {initials} ({rec['group']}), {age} лет, GPA {rec['gpa']}"
+    if 11 <= age % 100 <= 14:
+        years_word = "лет"
+    elif age % 10 == 1:
+        years_word = "год"
+    elif age % 10 in (2, 3, 4):
+        years_word = "года"
+    else:
+        years_word = "лет"
+
+    return f"{surname} {initials} ({rec['group']}), {age} {years_word}, GPA {rec['gpa']:.2f}"
 
 
 def student_to_dict(rec: dict) -> dict:
