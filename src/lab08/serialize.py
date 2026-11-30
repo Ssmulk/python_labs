@@ -55,9 +55,9 @@ def students_from_json(path: str | Path) -> list[dict]:
 
 
 if __name__ == "__main__":    
-    input_file = "data/lab08/samples/students_input.json"
-    output_file = "data/lab08/out/students_output.json"
-    bad_file = "data/lab08/samples/students_bad.json"
+    input_file = "data/lab08/students_input.json"
+    output_file = "data/lab08/students_output.json"
+    bad_file = "data/lab08/students_bad.json"
 
     # 1. Чтение корректного файла и запись в новый
     print(f"1. Чтение из {input_file} и сохранение в {output_file}:")
