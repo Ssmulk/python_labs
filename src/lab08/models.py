@@ -17,8 +17,8 @@ def make_student(fio: str, birthdate: str, group: str, gpa: float | int) -> dict
 
     try:
         b_date = date.fromisoformat(birthdate)
-    except ValueError:
-        raise ValueError(f"Неверный формат или несуществующая дата рождения '{birthdate}'. Ожидается YYYY-MM-DD.")
+    except (ValueError, TypeError):
+        raise ValueError(f"поле birthdate: '{birthdate}' не является датой формата YYYY-MM-DD")
 
     if b_date > date.today():
         raise ValueError("Дата рождения не может быть в будущем.")
@@ -135,18 +135,26 @@ def student_from_dict(d: dict) -> dict:
 
 if __name__ == "__main__":
     # 1. Создание корректного студента
-    student = make_student("Иванов Иван Иванович", "2007-05-14", "БИВТ-26-6-1", 4.3)
+    student = make_student("Сидоров Пётр Олегович", "2007-09-20", "БИВТ-26-6-1", 4.0)
     print("Создан студент:", student)
-    
+
     # 2. Форматирование
     print("Форматирование:", format_student(student))
-    
+
     # 3. Проверка возраста
-    print("Возраст:", student_age(student))
-    
-    # 4. Ошибка валидации
-    print("Попытка создать студента с GPA = 7:")
+    print(
+        student_age(student, date(2026, 9, 19)),
+        student_age(student, date(2026, 9, 20))
+    )
+
+    # 4. Проверка некорректной даты
     try:
-        make_student("Петров Петр", "2006-01-01", "ИУ-5", 7.0)
+        make_student("Сидоров Пётр", "2003-02-30", "БИВТ-26-6-1", 4.0)
     except ValueError as e:
-        print(f"Перехвачена ожидаемая ошибка: {e}")
+        print(f"ValueError: {e}")
+
+    # 5. Проверка некорректного GPA
+    try:
+        make_student("Сидоров Пётр", "2007-09-20", "БИВТ-26-6-1", 7)
+    except ValueError as e:
+        print(f"ValueError: {e}")
