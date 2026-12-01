@@ -55,7 +55,7 @@ def validate_student(rec: dict) -> None:
         if missing:
             details.append(f"пропущены {missing}")
         if extra:
-            details.append(f"лишние {details}")
+            details.append(f"лишние {extra}")
             
         raise ValueError(f"Неверный набор полей записи студента: {', '.join(details)}.")
 
