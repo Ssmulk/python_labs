@@ -143,18 +143,20 @@ if __name__ == "__main__":
 
     # 3. Проверка возраста
     print(
-        student_age(student, date(2026, 9, 19)),
+        student_age(student, ""),
         student_age(student, date(2026, 9, 20))
     )
 
-    # 4. Проверка некорректной даты
-    try:
-        make_student("Сидоров Пётр", "2003-02-30", "БИВТ-26-6-1", 4.0)
-    except ValueError as e:
-        print(f"ValueError: {e}")
+    # # 4. Проверка некорректной даты
+    # try:
+    #     make_student("Сидоров Пётр", "2003-02-30", "БИВТ-26-6-1", 4.0)
+    # except ValueError as e:
+    #     print(f"ValueError: {e}")
 
-    # 5. Проверка некорректного GPA
-    try:
-        make_student("Сидоров Пётр", "2007-09-20", "БИВТ-26-6-1", 7)
-    except ValueError as e:
-        print(f"ValueError: {e}")
+    # # 5. Проверка некорректного GPA
+    # try:
+    #     make_student("Сидоров Пётр", "2007-09-20", "БИВТ-26-6-1", 7)
+    # except ValueError as e:
+    #     print(f"ValueError: {e}")
+
+
