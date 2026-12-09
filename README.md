@@ -10,3 +10,4 @@
 | 6 | CLI‑утилиты с argparse (cat/grep‑lite + конвертеры)| [Открыть README](src/lab06/README.md) |
 | 7 | Поиск, сортировка и измерение времени | [Открыть README](src/lab07/README.md) |
 | 8 | Модель данных без классов: запись Student как словарь, валидация и сериализация | [Открыть README](src/lab08/README.md) |
+| 8 | «База данных» на CSV: CRUD-функции над students.csv и CLI | [Открыть README](src/lab09/README.md) |
