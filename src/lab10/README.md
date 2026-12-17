@@ -64,10 +64,10 @@
 
 ```
 operation,n,list,deque_ll,ratio
-queue_pop_front,10000,0.004712,0.000201,23.4
-insert_front,10000,0.009887,0.001173,8.4
-queue_pop_front,100000,0.780933,0.002337,334.1
-insert_front,100000,1.273345,0.017285,73.7
+queue_pop_front,10000,0.014012,0.000237,59.2
+insert_front,10000,0.021487,0.001200,17.9
+queue_pop_front,100000,0.933116,0.002365,394.6
+insert_front,100000,2.127237,0.012144,175.2
 ```
 
 ![Задание C](../../images/lab10/C.png)
